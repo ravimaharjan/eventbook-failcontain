@@ -3,12 +3,12 @@
 **Prerequisites:** Run during [V2](v2_usecase.md), while the gateway is slow
 and the breaker is open.
 
-**What it tests:** Shows how separate Thread pool prevents refund when payment is broken. It shows whether a gateway failure stays contained so unrelated
+**What it tests:** Shows how separate Thread pool prevents refund feature when payment is broken. It shows whether a gateway failure stays contained so unrelated
 parts of payment-service keep working. "Blast radius" means how much of the
 system one failure affects.
 
-**Action:** During V2, send the refund events. Refund should work. Also poll `GET /payments/{id}` at 50 req/s using an existing
-payment ID
+**Action:** During V2, send the refund events. Refund feature should work. Also poll `GET /payments/{id}` at 50 req/s using an existing
+payment ID and it should remain responsive.
 
 ### Send a refund request
 

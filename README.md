@@ -1,14 +1,19 @@
-# Event Booking
+<h3 align="center">BulkHead Pattern</h3>
+<p align="center">
+  <img src="images/bulkhead.gif" alt="BulkHead Pattern" width="600" />
+</p>
 
-## Objective
-
-This project demonstrates how the **bulkhead pattern** limits concurrent work
+This demo project setup demonstrates how the **bulkhead pattern** limits concurrent work
 and isolates resources to reduce resource exhaustion during booking surges or
 payment gateway slowdowns. It also uses a circuit breaker to pause payment
 processing when the gateway is unhealthy and resume it as the gateway recovers.
 
-The two Spring Boot services communicate only through Kafka:
+## Why BulkHead Pattern
 
+- **Fault containment**: Limits errors, latency, or security issues to a single isolated compartment rather than letting them spread across the entire application
+- **Resource protection**: Stops one slow or noisy component from exhausting shared threads, connections, or memory needed by healthy services.
+
+## Services
 - **Booking Service** accepts bookings, holds them as pending, publishes payment
   requests, and updates or expires bookings based on payment results and hold time.
 - **Payment Service** processes payment requests through a mock gateway, publishes
@@ -41,16 +46,11 @@ curl -i http://localhost:8081/bookings \
 Actuator endpoints are exposed by
 both services under `/actuator`; WireMock's admin API is available on port 8089.
 
-To simulate a slow gateway for the manual verification scenarios below, update
-the seeded WireMock mapping and restore it to 200ms afterward:
-
 ```sh
 curl -X PUT http://localhost:8089/__admin/mappings/41fc0ed5-2712-4c72-96a1-7710a0d81f18 \
   -H 'Content-Type: application/json' \
   -d '{"request":{"method":"POST","urlPath":"/charge"},"response":{"status":200,"fixedDelayMilliseconds":8000,"headers":{"Content-Type":"application/json"},"jsonBody":{"approved":true,"transactionId":"mock-transaction"}}}'
 ```
-
-Set `fixedDelayMilliseconds` back to `200` to restore the baseline gateway.
 
 ## Verification use cases
 
@@ -63,9 +63,6 @@ create test data and may leave messages in Kafka.
 - [V3: Blast radius](test-usecases/v3_usecase.md) — check queries and refunds during V2.
 - [V4: Booking surge](test-usecases/v4_usecase.md) — observe booking load shedding.
 - [V5: Recovery](test-usecases/v5_usecase.md) — restore the gateway after V2.
-- [V6: No double charge](test-usecases/v6_usecase.md) — check redelivery and payment correctness.
-- [V7: Hold expiry](test-usecases/v7_usecase.md) — test cancellation and late-payment compensation.
-- [V8: Control](test-usecases/v8_usecase.md) — repeat V2/V3 with gateway protections disabled.
 
 V3 runs during V2; V5 follows V2; V7 uses a longer slowdown; V8 compares
 against V2/V3. V4 and V6 are independent.

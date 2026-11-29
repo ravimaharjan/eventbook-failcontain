@@ -42,6 +42,4 @@ to sustain the desired rate. Lowering the offered rate or increasing capacity
 may help, but neither guarantees zero DLT records.
 
 **Why it matters:** This provides a reference for later scenarios and shows
-why limits must be sized for load. See
-[Kafka consumer throttling](../kafka-consumer-throttle.md) for the consumer
-thread model.
+why limits must be sized for load.
