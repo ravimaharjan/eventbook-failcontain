@@ -1,4 +1,4 @@
-# V2: Gateway slow
+# V2: Circuit breaker Test :Gateway slow
 
 **Prerequisites:** Establish the healthy baseline in [V1](v1_usecase.md),
 with the breaker closed.
@@ -31,14 +31,11 @@ becomes very slow.
    bash booking-service/scripts/v1_booking-baseline.sh
    ```
 
-   The script currently uses `rate: 100` per second and `duration: '30s'`.
-   You can change those values in the script for this experiment; no specific
-   RPS is required. The rate and duration still affect how quickly enough
-   calls reach the breaker: allow enough load and time for at least 20
-   recorded calls. Booking requests are not the same as recorded gateway
-   calls because processing is asynchronous and calls may be retried or
-   rejected. Check the breaker rather than assuming it opened when the script
-   finishes.
+   The script currently uses `rate: 100` per second and `duration: '30s'`. Rate does not matter for this test, but there should be at least 20 recorded calls to the gateway before the breaker opens.
+  Check the breaker. The circuit breaker should open after 20 calls as shown in image below.
+![Open]( ../images/open.png) 
+4. After every 30 seconds, breaker half opens to check if the gateway is healthy. If the gateway is still slow, the breaker will open again. If the gateway is healthy, the breaker will close and the charge-listener will resume consuming events from Kafka.
+![Half Open]( ../images/half-open.png)
 
 4. When finished, restore the gateway to its 200ms baseline using the same
    `curl` command from step 1 with `"fixedDelayMilliseconds":200` in place

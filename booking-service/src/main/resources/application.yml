@@ -60,6 +60,7 @@ resilience4j:
         max-concurrent-calls: 100
         max-wait-duration: 0
 
+
 management:
   endpoints:
     web:
