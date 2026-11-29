@@ -1,4 +1,4 @@
-# V2: Circuit breaker Test :Gateway slow
+### V2: Circuit breaker Test :Gateway slow
 
 **Prerequisites:** Establish the healthy baseline in [V1](v1_usecase.md),
 with the breaker closed.
@@ -33,11 +33,11 @@ becomes very slow.
 
    The script currently uses `rate: 100` per second and `duration: '30s'`. Rate does not matter for this test, but there should be at least 20 recorded calls to the gateway before the breaker opens.
   Check the breaker. The circuit breaker should open after 20 calls as shown in image below.
-![Open]( ../images/open.png) 
+<img width="600" src="../images/open.png" alt="Open">
 4. After every 30 seconds, breaker half opens to check if the gateway is healthy. If the gateway is still slow, the breaker will open again. If the gateway is healthy, the breaker will close and the charge-listener will resume consuming events from Kafka.
-![Half Open]( ../images/half-open.png)
+<img width="600" src="../images/half-open.png" alt="Half Open">
 
-4. When finished, restore the gateway to its 200ms baseline using the same
+5. When finished, restore the gateway to its 200ms baseline using the same
    `curl` command from step 1 with `"fixedDelayMilliseconds":200` in place
    of `8000`. Keep it slow if continuing with V3, or restore it to start V5.
 

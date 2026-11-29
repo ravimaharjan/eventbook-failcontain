@@ -1,4 +1,4 @@
-# V4: Booking surge
+### V4: Booking surge
 
 **Prerequisites:** Independent of V2 and V3. Start with a healthy gateway and
 the services running. k6, curl, jq and watch are required for the commands
@@ -43,7 +43,9 @@ and sheds excess load instead of letting every request enter it.
 - Rejected requests still briefly use a Tomcat thread; the bulkhead does not
   reserve threads for other endpoints.
 
-Example output: ![V4 result](../images/v4-result.png)
+Example output: 
+
+<img width="600" src="../images/v4-result.png" alt="V4 result">
 
 **Why it matters:** This demonstrates load shedding: reject excess work
 instead of allowing it all into the protected operation.

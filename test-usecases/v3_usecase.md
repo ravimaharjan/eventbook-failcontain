@@ -1,4 +1,4 @@
-# V3: Blast radius
+### V3: Blast radius
 
 **Prerequisites:** Run during [V2](v2_usecase.md), while the gateway is slow
 and the breaker is open.
